@@ -1,0 +1,287 @@
+{
+  "name": "Smart Email Management Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "69149105-c93e-4dce-96d1-16c370c5bfc8",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5oxIUZiSEBMON47E",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Subject }}",
+                    "rightValue": "Job",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "079ab995-73a5-4d2f-bbba-b36c329b961d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Job Emails"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d83793c9-5125-4c3d-a98e-ed5cb7cd3b15",
+                    "leftValue": "={{ $json.Subject }}",
+                    "rightValue": "Personal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Personal Emails"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "522dba29-1f4b-4dd0-875f-0664c234ad3a",
+                    "leftValue": "={{ $json.Subject }}",
+                    "rightValue": "Urgent",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Important Emails"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "01b9e7a1-c2e5-4bc6-b762-c825ad61dfaf",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_8223463020719874736"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -208
+      ],
+      "id": "34f381f3-ea9e-45dd-8953-be36445737ec",
+      "name": "Add label to message",
+      "webhookId": "bdd8cffa-2995-47b2-816b-453713dbe10f",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5oxIUZiSEBMON47E",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_4203661252867180489"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        -48
+      ],
+      "id": "5bd49064-d5ce-464d-94d2-0ab88377bd49",
+      "name": "Add label to message1",
+      "webhookId": "68fa3de7-75f4-45ac-9d87-608241ea8e43",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5oxIUZiSEBMON47E",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_8111046148253754386"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        528,
+        112
+      ],
+      "id": "cd0ece80-69f4-4c0b-8756-520479b845f7",
+      "name": "Add label to message2",
+      "webhookId": "0493f6dc-c755-46d3-9ec9-3a0298d3bc54",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5oxIUZiSEBMON47E",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json.id }}",
+        "labelIds": [
+          "Label_2553987993713496961"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        272
+      ],
+      "id": "863bf106-9cfe-4055-bfa1-f10e4a6d57d7",
+      "name": "Add label to message3",
+      "webhookId": "d3352d7c-1c01-4daa-8817-17c1c33bf095",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5oxIUZiSEBMON47E",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Add label to message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add label to message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add label to message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Add label to message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add label to message": {
+      "main": [
+        []
+      ]
+    },
+    "Add label to message1": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f31a1982-ea26-4869-a837-a5032da7d7d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "39128ec32d6673a1ad9cef20f58f4670f85174d6b6d40736382e2b92c6508581"
+  },
+  "nodeGroups": [],
+  "id": "LNogKG685n3ETZIc",
+  "tags": []
+}
